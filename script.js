@@ -118,15 +118,20 @@ function toggleBackToTop() {
 }
 backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-// ---- Contact form ----
+// ---- Contact form (sends directly to santhoshkvs728@gmail.com via FormSubmit) ----
 const contactForm = document.getElementById('contactForm');
 const formNote    = document.getElementById('formNote');
+const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/santhoshkvs728@gmail.com';
 if (contactForm) {
-  contactForm.addEventListener('submit', e => {
+  contactForm.addEventListener('submit', async e => {
     e.preventDefault();
     const name    = document.getElementById('name').value.trim();
     const email   = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim() || `Portfolio Message from ${name}`;
     const message = document.getElementById('message').value.trim();
+    const honey   = contactForm.querySelector('[name="_honey"]')?.value || '';
+
+    if (honey) return; // Ignore bot submissions
 
     if (!name || !email || !message) {
       formNote.textContent = '⚠ Please fill in all required fields.';
@@ -139,21 +144,49 @@ if (contactForm) {
       return;
     }
 
-    // Simulate sending (in production, connect to EmailJS, Formspree, etc.)
     const submitBtn = contactForm.querySelector('[type="submit"]');
     submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending…';
     submitBtn.disabled = true;
-    setTimeout(() => {
+    formNote.textContent = '';
+
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+          message,
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || (result.success !== undefined && String(result.success) === 'false')) {
+        throw new Error(result.message || 'Unable to send message right now.');
+      }
+
       submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Message Sent!';
-      formNote.textContent = '✓ Thank you! I\'ll get back to you soon.';
+      formNote.textContent = '✓ Message sent successfully! I\'ll get back to you soon.';
       formNote.style.color = 'var(--teal)';
       contactForm.reset();
+    } catch (err) {
+      submitBtn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
+      formNote.innerHTML = '⚠ Could not send right now. Please email directly at <a href="mailto:santhoshkvs728@gmail.com" style="color:var(--teal);text-decoration:underline;">santhoshkvs728@gmail.com</a>.';
+      formNote.style.color = '#ff6b6b';
+      console.error('Contact form error:', err);
+    } finally {
       setTimeout(() => {
         submitBtn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>';
         submitBtn.disabled = false;
-        formNote.textContent = '';
       }, 4000);
-    }, 1400);
+    }
   });
 }
 

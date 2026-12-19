@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume – Santhosh K</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --navy-mid: #0d1530;
+      --card-bg: #111828;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --teal: #00d4c8;
+      --teal-dim: rgba(0, 212, 200, 0.15);
+      --teal-glow: rgba(0, 212, 200, 0.35);
+      --white: #f0f4ff;
+      --muted: #8892aa;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 14px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-body);
+      background: #080d1a;
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .viewer-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* Chrome-like full-tab top toolbar */
+    .viewer-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 20px;
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--card-border);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      transition: color var(--transition), border-color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .back-link:hover {
+      color: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .doc-icon {
+      color: #ff6b6b;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .doc-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .toolbar-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .tool-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .tool-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--teal);
+    }
+
+    .zoom-label {
+      min-width: 46px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--navy);
+      border-color: var(--teal);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--teal);
+      box-shadow: 0 0 20px var(--teal-glow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    /* Full-tab PDF scroll area */
+    .viewer-body {
+      position: relative;
+      flex: 1;
+      overflow: auto;
+      padding: 28px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .viewer-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .viewer-status i {
+      color: var(--teal);
+      font-size: 1.2rem;
+    }
+
+    .resume-pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .resume-page-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      line-height: 0;
+    }
+
+    .resume-page-canvas {
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .resume-link-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .resume-pdf-link {
+      position: absolute;
+      display: block;
+      pointer-events: auto;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .resume-pdf-link:hover,
+    .resume-pdf-link:focus,
+    .resume-pdf-link:focus-visible,
+    .resume-pdf-link:active {
+      background: transparent;
+      outline: none;
+      box-shadow: none;
+    }
+
+    .resume-fallback-frame {
+      width: min(960px, 100%);
+      height: 100%;
+      min-height: 82vh;
+      border: none;
+      border-radius: 4px;
+      background: #fff;
+    }
+
+    /* Instant Privacy Shield (only visible on blur / tab switch / PrintScreen) */
+    body.privacy-hidden .resume-pages {
+      filter: blur(36px);
+      opacity: 0;
+      visibility: hidden;
+      transition: none !important;
+    }
+
+    .privacy-shield {
+      display: none;
+      position: fixed;
+      inset: 58px 0 0 0;
+      z-index: 20;
+      background: #080d1a;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    body.privacy-hidden .privacy-shield {
+      display: flex;
+    }
+
+    .privacy-card {
+      max-width: 360px;
+    }
+
+    .privacy-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--teal-dim);
+      border: 1px solid rgba(0, 212, 200, 0.3);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .privacy-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .privacy-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Password Modal */
+    .pwd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .pwd-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .pwd-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 18, 0.8);
+      backdrop-filter: blur(6px);
+    }
+
+    .pwd-card {
+      position: relative;
+      z-index: 1;
+      width: min(420px, 100%);
+      background: var(--card-bg);
+      border: 1px solid rgba(0, 212, 200, 0.35);
+      border-radius: var(--radius);
+      padding: 32px 28px 26px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      transform: scale(0.92);
+      transition: transform 0.2s ease;
+    }
+
+    .pwd-overlay.open .pwd-card {
+      transform: scale(1);
+    }
+
+    .pwd-card.shake {
+      animation: pwdShake 0.35s ease;
+    }
+
+    @keyframes pwdShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .pwd-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .pwd-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+    }
+
+    .pwd-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--teal-dim);
+      border: 1px solid rgba(0, 212, 200, 0.3);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+
+    .pwd-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pwd-sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 20px;
+    }
+
+    .pwd-sub strong {
+      color: var(--white);
+    }
+
+    .pwd-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .pwd-input-wrap input {
+      width: 100%;
+      background: var(--navy);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 12px 44px 12px 14px;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .pwd-input-wrap input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px var(--teal-dim);
+    }
+
+    .pwd-toggle {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .pwd-toggle:hover {
+      color: var(--teal);
+    }
+
+    .pwd-error {
+      min-height: 22px;
+      margin: 10px 0 12px;
+      font-size: 0.82rem;
+      color: #ff6b6b;
+      font-weight: 500;
+    }
+
+    .pwd-error.success {
+      color: var(--teal);
+    }
+
+    .pwd-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    /* Hide content on Print / Save as PDF */
+    @media print {
+      .viewer-toolbar,
+      .resume-pages,
+      .pwd-overlay {
+        display: none !important;
+      }
+      .privacy-shield {
+        display: flex !important;
+        inset: 0 !important;
+        background: #fff !important;
+      }
+      .privacy-card h3,
+      .privacy-card p {
+        color: #000 !important;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .viewer-toolbar {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .page-meta {
+        display: none;
+      }
+      .toolbar-center {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+      }
+      .viewer-body {
+        padding: 14px 10px 28px;
+      }
+      .pwd-actions {
+        flex-direction: column-reverse;
+      }
+      .pwd-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewer-shell">
+    <header class="viewer-toolbar">
+      <div class="toolbar-left">
+        <a href="index.html" class="back-link" title="Back to Portfolio" aria-label="Back to Portfolio">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <i class="fa-solid fa-file-pdf doc-icon"></i>
+        <span class="doc-title">SANTHOSH_K_Resume.pdf</span>
+        <span class="page-meta" id="pageMeta"></span>
+      </div>
+
+      <div class="toolbar-center" aria-label="Zoom controls">
+        <button type="button" class="tool-btn" onclick="changeZoom(-0.2)" aria-label="Zoom out" title="Zoom out">
+          <i class="fa-solid fa-minus"></i>
+        </button>
+        <span class="zoom-label" id="zoomLabel">100%</span>
+        <button type="button" class="tool-btn" onclick="changeZoom(0.2)" aria-label="Zoom in" title="Zoom in">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="viewer-body" id="viewerBody">
+      <div class="viewer-status" id="viewerLoading">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <span>Loading resume…</span>
+      </div>
+      <div class="resume-pages" id="resumePages"></div>
+    </main>
+  </div>
+
+  <!-- Instant Privacy Shield -->
+  <div class="privacy-shield" id="privacyShield" aria-hidden="true">
+    <div class="privacy-card">
+      <div class="privacy-icon"><i class="fa-solid fa-eye-slash"></i></div>
+      <h3 id="privacyTitle">Preview Hidden</h3>
+      <p id="privacyMsg">Return to this tab to continue viewing the resume.</p>
+    </div>
+  </div>
+
+  <!-- Password Prompt Modal -->
+  <div class="pwd-overlay" id="passwordOverlay" aria-hidden="true">
+    <div class="pwd-backdrop" onclick="closePasswordModal()"></div>
+    <div class="pwd-card" id="pwdCard" role="dialog" aria-labelledby="pwdTitle">
+      <button type="button" class="pwd-close" onclick="closePasswordModal()" aria-label="Close password prompt">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="pwd-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <h3 id="pwdTitle">Password Required</h3>
+      <p class="pwd-sub">Enter the password to download <strong>Santhosh K's Resume</strong>.</p>
+      <form id="passwordForm" onsubmit="handleDownloadSubmit(event)" autocomplete="off">
+        <div class="pwd-input-wrap">
+          <input type="password" id="passwordInput" placeholder="Enter download password" required />
+          <button type="button" class="pwd-toggle" id="pwdToggle" onclick="togglePasswordVisibility()" aria-label="Show or hide password">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+        <p class="pwd-error" id="passwordError"></p>
+        <div class="pwd-actions">
+          <button type="button" class="btn btn-outline" onclick="closePasswordModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="pwdSubmitBtn">
+            <i class="fa-solid fa-download"></i> Unlock &amp; Download
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    // ============================================================
+    // RESUME TAB VIEWER & PASSWORD-PROTECTED DOWNLOAD
+    // Default password: "santhosh2026"
+    // Replace RESUME_DOWNLOAD_PASSWORD_HASH with the SHA-256 hex hash of your password.
+    // ============================================================
+    const RESUME_PDF_URL = 'SANTHOSH_K Resume.pdf';
+    const RESUME_DOWNLOAD_NAME = 'SANTHOSH_K_Resume.pdf';
+    const RESUME_DOWNLOAD_PASSWORD_HASH = 'd6bab1b9020e91ef11ff50a6381c69f2ff366118eea96044fac67af39952eeba';
+
+    let pdfDoc = null;
+    let zoomScale = 1.0;
+    let isRendering = false;
+    let renderPending = false;
+    let shieldTimer = null;
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    async function sha256Hex(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const data = new TextEncoder().encode(text);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      throw new Error('Open this site over http://localhost or https:// to verify the password.');
+    }
+
+    async function loadResume() {
+      const loadingEl = document.getElementById('viewerLoading');
+      const pagesEl = document.getElementById('resumePages');
+      const metaEl = document.getElementById('pageMeta');
+
+      if (!window.pdfjsLib) {
+        showFallback(loadingEl, pagesEl);
+        return;
+      }
+
+      try {
+        pdfDoc = await window.pdfjsLib.getDocument(`${RESUME_PDF_URL}?v=2`).promise;
+        if (loadingEl) loadingEl.style.display = 'none';
+        if (metaEl) metaEl.textContent = `${pdfDoc.numPages} page${pdfDoc.numPages > 1 ? 's' : ''}`;
+        await renderPages();
+      } catch (err) {
+        console.warn('PDF.js load failed, falling back to iframe:', err);
+        showFallback(loadingEl, pagesEl);
+      }
+    }
+
+    function showFallback(loadingEl, pagesEl) {
+      if (loadingEl) loadingEl.style.display = 'none';
+      pagesEl.innerHTML =
+        `<iframe class="resume-fallback-frame" src="${encodeURI(RESUME_PDF_URL)}#toolbar=0&navpanes=0" title="Resume preview"></iframe>`;
+    }
+
+    async function renderPages() {
+      if (!pdfDoc) return;
+      if (isRendering) {
+        renderPending = true;
+        return;
+      }
+      isRendering = true;
+
+      const pagesEl = document.getElementById('resumePages');
+      const zoomLabel = document.getElementById('zoomLabel');
+      if (zoomLabel) zoomLabel.textContent = `${Math.round(zoomScale * 100)}%`;
+
+      try {
+        pagesEl.innerHTML = '';
+        const dpr = window.devicePixelRatio || 1;
+        for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+          const page = await pdfDoc.getPage(pageNum);
+          const viewport = page.getViewport({ scale: zoomScale * 1.45 });
+
+          const pageWrap = document.createElement('div');
+          pageWrap.className = 'resume-page-wrap';
+          pageWrap.style.width = `${Math.floor(viewport.width)}px`;
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'resume-page-canvas';
+          const ctx = canvas.getContext('2d');
+          canvas.width = Math.floor(viewport.width * dpr);
+          canvas.height = Math.floor(viewport.height * dpr);
+          canvas.style.width = `${Math.floor(viewport.width)}px`;
+          canvas.style.height = `${Math.floor(viewport.height)}px`;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          await page.render({ canvasContext: ctx, viewport }).promise;
+          pageWrap.appendChild(canvas);
+
+          // Overlay clickable PDF link annotations (LinkedIn, GitHub, email, phone)
+          const annotations = await page.getAnnotations({ intent: 'display' });
+          const linkLayer = document.createElement('div');
+          linkLayer.className = 'resume-link-layer';
+
+          const widthPx = viewport.width;
+          const heightPx = viewport.height;
+
+          annotations.forEach(annot => {
+            if (annot.subtype !== 'Link' || !annot.url) return;
+            const rawUrl = String(annot.url).trim();
+            if (!/^(https?:|mailto:|tel:)/i.test(rawUrl)) return;
+
+            const rect = viewport.convertToViewportRectangle(annot.rect);
+            const left = Math.min(rect[0], rect[2]);
+            const top = Math.min(rect[1], rect[3]);
+            const width = Math.abs(rect[2] - rect[0]);
+            const height = Math.abs(rect[3] - rect[1]);
+            if (width <= 0 || height <= 0) return;
+
+            const a = document.createElement('a');
+            a.className = 'resume-pdf-link';
+            a.href = rawUrl;
+            a.title = rawUrl;
+            a.setAttribute('aria-label', rawUrl);
+            if (/^https?:/i.test(rawUrl)) {
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+            }
+            // Percentage positioning keeps hitboxes aligned when scaled down on mobile screens
+            a.style.left = `${(left / widthPx) * 100}%`;
+            a.style.top = `${(top / heightPx) * 100}%`;
+            a.style.width = `${(width / widthPx) * 100}%`;
+            a.style.height = `${(height / heightPx) * 100}%`;
+            linkLayer.appendChild(a);
+          });
+
+          pageWrap.appendChild(linkLayer);
+          pagesEl.appendChild(pageWrap);
+        }
+      } finally {
+        isRendering = false;
+        if (renderPending) {
+          renderPending = false;
+          renderPages();
+        }
+      }
+    }
+
+    function changeZoom(delta) {
+      const next = Math.min(2.0, Math.max(0.6, +(zoomScale + delta).toFixed(2)));
+      if (next === zoomScale) return;
+      zoomScale = next;
+      renderPages();
+    }
+
+    function openPasswordModal() {
+      const overlay = document.getElementById('passwordOverlay');
+      const input = document.getElementById('passwordInput');
+      const errorEl = document.getElementById('passwordError');
+      const toggleBtn = document.getElementById('pwdToggle');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      errorEl.textContent = '';
+      errorEl.classList.remove('success');
+      input.value = '';
+      input.type = 'password';
+      toggleBtn.innerHTML = '<i class="fa-regular fa-eye"></i>';
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closePasswordModal() {
+      const overlay = document.getElementById('passwordOverlay');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
+
+    function togglePasswordVisibility() {
+      const input = document.getElementById('passwordInput');
+      const toggleBtn = document.getElementById('pwdToggle');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      toggleBtn.innerHTML = isHidden
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+    }
+
+    async function handleDownloadSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('passwordInput');
+      const errorEl = document.getElementById('passwordError');
+      const card = document.getElementById('pwdCard');
+      const submitBtn = document.getElementById('pwdSubmitBtn');
+
+      errorEl.classList.remove('success');
+      try {
+        const enteredHash = await sha256Hex(input.value);
+        if (enteredHash !== RESUME_DOWNLOAD_PASSWORD_HASH) {
+          errorEl.textContent = 'Incorrect password. Please try again.';
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          input.select();
+          return;
+        }
+
+        errorEl.textContent = '✓ Password verified! Starting download…';
+        errorEl.classList.add('success');
+        submitBtn.disabled = true;
+
+        const link = document.createElement('a');
+        link.href = RESUME_PDF_URL;
+        link.download = RESUME_DOWNLOAD_NAME;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          closePasswordModal();
+        }, 900);
+      } catch (err) {
+        errorEl.textContent = err.message || 'Unable to verify password.';
+      }
+    }
+
+    // ---- Clean Anti-Screenshot Deterrents (No Watermark) ----
+    function isScreenshotShortcut(e) {
+      const key = (e.key || '').toLowerCase();
+      if (e.key === 'PrintScreen') return true;
+      if ((e.metaKey || e.ctrlKey) && e.shiftKey && ['s', '3', '4', '5'].includes(key)) return true;
+      return false;
+    }
+
+    function showPrivacyShield(title, msg, autoHideMs = 0) {
+      document.getElementById('privacyTitle').textContent = title;
+      document.getElementById('privacyMsg').textContent = msg;
+      document.getElementById('privacyShield').setAttribute('aria-hidden', 'false');
+      document.body.classList.add('privacy-hidden');
+
+      clearTimeout(shieldTimer);
+      shieldTimer = null;
+      if (autoHideMs > 0) {
+        shieldTimer = setTimeout(() => {
+          shieldTimer = null;
+          if (!document.hidden && document.hasFocus()) {
+            hidePrivacyShield();
+          } else {
+            showPrivacyShield('Preview Hidden', 'Return to this tab to continue viewing the resume.');
+          }
+        }, autoHideMs);
+      }
+    }
+
+    function hidePrivacyShield() {
+      if (shieldTimer) return;
+      document.getElementById('privacyShield').setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('privacy-hidden');
+    }
+
+    function handleScreenshotAttempt() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText('').catch(() => {});
+      }
+      showPrivacyShield(
+        'Screenshot Blocked',
+        'Screenshots are restricted for this resume preview.',
+        2500
+      );
+    }
+
+    const viewerBody = document.getElementById('viewerBody');
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(evt => {
+      viewerBody.addEventListener(evt, e => e.preventDefault());
+    });
+
+    document.addEventListener('keydown', e => {
+      const key = (e.key || '').toLowerCase();
+      if (e.key === 'Escape') {
+        closePasswordModal();
+      } else if ((e.ctrlKey || e.metaKey) && ['s', 'p'].includes(key) && !e.shiftKey) {
+        e.preventDefault();
+        openPasswordModal();
+      } else if (isScreenshotShortcut(e)) {
+        e.preventDefault();
+        handleScreenshotAttempt();
+      }
+    });
+
+    document.addEventListener('keyup', e => {
+      if (e.key === 'PrintScreen') {
+        handleScreenshotAttempt();
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      showPrivacyShield('Preview Hidden', 'Return to this tab to continue viewing the resume.');
+    });
+
+    window.addEventListener('focus', () => {
+      if (!document.hidden) hidePrivacyShield();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        showPrivacyShield('Preview Hidden', 'Return to this tab to continue viewing the resume.');
+      } else if (document.hasFocus()) {
+        hidePrivacyShield();
+      }
+    });
+
+    loadResume();
+  </script>
+</body>
+</html>
